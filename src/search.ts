@@ -129,7 +129,7 @@ export class Search {
             };
 
             // Delay key repeat events, and handle up/down arrow movements if on repeat.
-            if (event.get_flags() != Clutter.EventFlags.NONE) {
+            if ((event.get_flags() & Clutter.EventFlags.FLAG_REPEATED) !== 0) {
                 const now = global.get_current_time();
 
                 if (now - this.last_trigger < 100) {
